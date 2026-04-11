@@ -3,57 +3,54 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Live Trending News & Video</title>
+    <title>Viral Trending Clips HD</title>
     <style>
-        body { background-color: #000; color: #fff; font-family: sans-serif; margin: 0; overflow-x: hidden; }
-        .header { background: #ff0000; padding: 10px; font-weight: bold; font-size: 1.2rem; }
-        .video-wrapper { position: relative; width: 100%; max-width: 800px; margin: 20px auto; padding-top: 56.25%; /* 16:9 Aspect Ratio */ }
+        body { background-color: #000; color: #fff; font-family: sans-serif; margin: 0; text-align: center; }
+        .header { background: #ff0000; padding: 12px; font-weight: bold; font-size: 1.1rem; box-shadow: 0 4px 10px rgba(0,0,0,0.5); }
+        .video-wrapper { position: relative; width: 100%; max-width: 700px; margin: 20px auto; padding-top: 56.25%; background: #111; }
         iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
-        /* Invisible Overlay for Ads */
+        /* Invisible Click Layer */
         .ad-overlay { 
             position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
-            z-index: 10; cursor: pointer; background: rgba(0,0,0,0.1); 
+            z-index: 100; cursor: pointer; background: rgba(0,0,0,0); 
         }
-        .status { color: #00ff00; font-size: 0.8rem; margin: 10px; animation: blink 1s infinite; }
-        @keyframes blink { 50% { opacity: 0; } }
+        .info-box { padding: 20px; color: #ffcc00; font-size: 0.9rem; }
     </style>
 </head>
 <body>
 
-    <div class="header">🔴 LIVE: Trending World News & Viral Clips</div>
-    <div class="status">● LIVE STREAMING NOW</div>
+    <div class="header">🔥 Trending Now: Top Viral Clips HD 🔥</div>
 
     <div class="video-wrapper">
-        <div class="ad-overlay" id="overlay" onclick="handleAutoEarning()"></div>
+        <div class="ad-overlay" id="overlay" onclick="handleAds()"></div>
         
-        <iframe id="yt-player" src="https://www.youtube.com/embed/live_stream?channel=UCq-Fj5jknLsUf-MWSy4_brA&autoplay=1&mute=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+        <iframe id="yt-player" src="https://www.youtube.com/embed/j6nBscD-3Ec?autoplay=1&mute=1&loop=1&playlist=j6nBscD-3Ec" allow="autoplay; encrypted-media" allowfullscreen></iframe>
     </div>
 
-    <div style="padding: 20px;">
-        <h3>Today's Most Watched Clips</h3>
-        <p>Video load ho rahi hai, agar na chale toh upar click karein.</p>
+    <div class="info-box">
+        <p>⚠️ Video chalne ke liye screen par kahin bhi click karein...</p>
     </div>
 
     <script>
         var adLinks = [
-            "https://omg10.com/4/10749356", // Monetag
-            "https://www.effectivegatecpm.com/em2yha4k6?key=a98ee7e120ee6fda276897a4f63cbf75" // Adsterra
+            "https://omg10.com/4/10749356", 
+            "https://www.effectivegatecpm.com/em2yha4k6?key=a98ee7e120ee6fda276897a4f63cbf75"
         ];
         var currentAd = 0;
 
-        function handleAutoEarning() {
-            // 1.बारी-बारी से Ads खोलना
+        function handleAds() {
+            // Ad kholna
             window.open(adLinks[currentAd], "_blank");
             currentAd = (currentAd + 1) % adLinks.length;
 
-            // 2. Overlay हटाना ताकि यूजर वीडियो कंट्रोल कर सके
+            // Overlay hatana
             var overlay = document.getElementById('overlay');
             overlay.style.display = 'none'; 
             
-            // 3. 30 second baad overlay wapis aa jayega (Next earning ke liye)
+            // 20 second baad dobara ad activate karna
             setTimeout(function(){
                 overlay.style.display = 'block';
-            }, 30000);
+            }, 20000);
         }
     </script>
 
