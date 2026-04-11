@@ -3,35 +3,57 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Trending Video Player</title>
+    <title>Live Trending News & Video</title>
     <style>
-        body { background-color: #000; color: #fff; font-family: sans-serif; text-align: center; padding: 20px; }
-        .player-container { max-width: 500px; margin: auto; border: 2px solid #333; border-radius: 10px; padding: 10px; background: #111; }
-        .thumbnail-img { width: 100%; border-radius: 5px; cursor: pointer; }
-        .play-btn { background: #ff0000; color: #fff; border: none; padding: 15px 30px; font-size: 18px; border-radius: 5px; cursor: pointer; margin-top: 15px; font-weight: bold; width: 100%; }
-        .play-btn:hover { background: #cc0000; }
-        h2 { font-size: 1.2rem; color: #ffcc00; }
+        body { background-color: #000; color: #fff; font-family: sans-serif; margin: 0; overflow-x: hidden; }
+        .header { background: #ff0000; padding: 10px; font-weight: bold; font-size: 1.2rem; }
+        .video-wrapper { position: relative; width: 100%; max-width: 800px; margin: 20px auto; padding-top: 56.25%; /* 16:9 Aspect Ratio */ }
+        iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+        /* Invisible Overlay for Ads */
+        .ad-overlay { 
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
+            z-index: 10; cursor: pointer; background: rgba(0,0,0,0.1); 
+        }
+        .status { color: #00ff00; font-size: 0.8rem; margin: 10px; animation: blink 1s infinite; }
+        @keyframes blink { 50% { opacity: 0; } }
     </style>
 </head>
 <body>
 
-    <div class="player-container">
-        <h2>🔥 Viral: IPL 2026 Last Over Thriller 🔥</h2>
+    <div class="header">🔴 LIVE: Trending World News & Viral Clips</div>
+    <div class="status">● LIVE STREAMING NOW</div>
+
+    <div class="video-wrapper">
+        <div class="ad-overlay" id="overlay" onclick="handleAutoEarning()"></div>
         
-        <img src="https://via.placeholder.com/600x350/000/fff?text=Click+to+Play+Video" class="thumbnail-img" onclick="startVideo()">
-        
-        <button class="play-btn" onclick="startVideo()">WATCH FULL VIDEO HD</button>
+        <iframe id="yt-player" src="https://www.youtube.com/embed/live_stream?channel=UCq-Fj5jknLsUf-MWSy4_brA&autoplay=1&mute=1" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+    </div>
+
+    <div style="padding: 20px;">
+        <h3>Today's Most Watched Clips</h3>
+        <p>Video load ho rahi hai, agar na chale toh upar click karein.</p>
     </div>
 
     <script>
-        function startVideo() {
-            // 1. Pehle Monetag ka Ad khulega
-            window.open("https://omg10.com/4/10749356", "_blank");
+        var adLinks = [
+            "https://omg10.com/4/10749356", // Monetag
+            "https://www.effectivegatecpm.com/em2yha4k6?key=a98ee7e120ee6fda276897a4f63cbf75" // Adsterra
+        ];
+        var currentAd = 0;
 
-            // 2. Phir 1 second baad Asli Video (YouTube) khulegi jo bina login ke chalti hai
+        function handleAutoEarning() {
+            // 1.बारी-बारी से Ads खोलना
+            window.open(adLinks[currentAd], "_blank");
+            currentAd = (currentAd + 1) % adLinks.length;
+
+            // 2. Overlay हटाना ताकि यूजर वीडियो कंट्रोल कर सके
+            var overlay = document.getElementById('overlay');
+            overlay.style.display = 'none'; 
+            
+            // 3. 30 second baad overlay wapis aa jayega (Next earning ke liye)
             setTimeout(function(){
-                window.location.href = "https://www.youtube.com/watch?v=j6nBscD-3Ec"; 
-            }, 1000);
+                overlay.style.display = 'block';
+            }, 30000);
         }
     </script>
 
