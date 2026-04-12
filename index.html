@@ -3,76 +3,78 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Trending Cricket & News Hub</title>
+    <title>Trending Clips HD - Autopilot</title>
     <style>
-        body { background: #000; color: #fff; font-family: sans-serif; margin: 0; text-align: center; overflow-x: hidden; }
-        .header-live { background: #d32f2f; padding: 10px; font-weight: bold; border-bottom: 2px solid #ffcc00; }
+        body { background-color: #0d0d0d; color: #fff; font-family: sans-serif; margin: 0; text-align: center; }
         
-        /* Scrolling News Ticker (Auto-Pilot News) */
+        /* Banner Ad Slots */
+        .ad-banner-top { background: #1a1a1a; width: 100%; height: 50px; line-height: 50px; color: #777; font-size: 0.8rem; border-bottom: 1px solid #333; margin-bottom: 5px; }
+        .ad-banner-bottom { background: #1a1a1a; width: 100%; height: 90px; line-height: 90px; color: #777; font-size: 0.8rem; border-top: 1px solid #333; margin-top: 10px; }
+        
+        .header { background: #ff0000; padding: 10px; font-weight: bold; font-size: 1.1rem; border-bottom: 2px solid #ffcc00; }
+        
         .ticker-wrap { background: #222; color: #ffcc00; padding: 5px 0; overflow: hidden; white-space: nowrap; }
         .ticker { display: inline-block; animation: marquee 20s linear infinite; font-size: 0.9rem; }
         @keyframes marquee { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
 
-        .player-box { width: 95%; max-width: 500px; margin: 20px auto; border: 2px solid #333; position: relative; background: #111; border-radius: 10px; }
-        .video-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 100; cursor: pointer; }
-        
-        video { width: 100%; border-radius: 8px; }
-        
-        .btn-main { background: #ffcc00; color: #000; border: none; padding: 15px 30px; font-weight: bold; border-radius: 50px; margin: 20px; cursor: pointer; font-size: 1.1rem; box-shadow: 0 0 15px rgba(255,204,0,0.5); }
-        .ad-banner { background: #1a1a1a; padding: 10px; color: #777; font-size: 0.7rem; border: 1px dashed #333; margin: 10px; }
+        .video-container { position: relative; width: 95%; max-width: 400px; margin: 15px auto; background: #000; border-radius: 12px; overflow: hidden; box-shadow: 0 0 20px rgba(255,0,0,0.5); border: 2px solid #333; }
+        .video-wrapper { position: relative; padding-top: 177.77%; /* Shorts format aspect ratio */ }
+        iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+        .ad-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 100; cursor: pointer; background: rgba(0,0,0,0); }
+        .unmute-btn { background: #ffcc00; color: #000; border: none; padding: 12px 25px; font-weight: bold; border-radius: 30px; margin: 10px; cursor: pointer; animation: pulse 1.5s infinite; }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
     </style>
 </head>
 <body onclick="launchPop()">
 
-    <div class="header-live">🔴 LIVE: IPL 2026 & VIRAL NEWS</div>
+    <div class="ad-banner-top">
+        ADVERTISING SLOT (320x50)
+    </div>
+
+    <div class="header">🔥 AAJ KA TRENDING VIRAL VIDEO 🔥</div>
 
     <div class="ticker-wrap">
         <div class="ticker">
-            HEADLINES: IPL 2026 Today Match Highlights... Viral Video of the Day... New Tech Update... Latest Sports News... 
+            HEADLINES: New Madras Movie Release... Viral Video of the Day... IPL Match Highlights... 
         </div>
     </div>
 
-    <div class="ad-banner">ADVERTISING PARTNER CONTENT</div>
-
-    <div class="player-box">
-        <div class="video-overlay" id="parda"></div>
+    <div class="video-container">
+        <div class="ad-overlay" id="overlay"></div>
         
-        <video id="myVid" poster="https://via.placeholder.com/500x280/000/ffcc00?text=Click+to+Watch+Live+Cricket" playsinline loop muted>
-            <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
-            Your browser does not support video.
-        </video>
+        <div class="video-wrapper">
+            <iframe id="yt-player" 
+                src="https://www.youtube.com/embed?listType=search&list=funny+viral+shorts+trending+Madras+movie&autoplay=1&mute=1&loop=1" 
+                allow="autoplay; encrypted-media" allowfullscreen>
+            </iframe>
+        </div>
     </div>
 
-    <button class="btn-main">🔊 UNMUTE & WATCH FULL SCREEN</button>
+    <button class="unmute-btn">🔊 CLICK TO UNMUTE & WATCH HD</button>
 
-    <div class="ad-banner">SPONSORED LINKS BELOW</div>
+    <div class="ad-banner-bottom">
+        ADVERTISING SLOT (728x90)
+    </div>
 
     <script>
         var adLinks = [
             "https://omg10.com/4/10749356", 
             "https://www.effectivegatecpm.com/em2yha4k6?key=a98ee7e120ee6fda276897a4f63cbf75"
         ];
-        var adIndex = 0;
+        var currentAd = 0;
 
-        // Ye function Pop-under ads chalayega
+        // Pop-under ad function (screen par kahin bhi click karne se khulega)
         function launchPop() {
-            // Naye tab mein ad khulega
-            window.open(adLinks[adIndex], "_blank");
-            adIndex = (adIndex + 1) % adLinks.length;
-
-            // Video play aur unmute logic
-            var v = document.getElementById("myVid");
-            var p = document.getElementById("parda");
-            
-            v.muted = false;
-            v.play();
-            p.style.display = "none"; // Parda hat jayega
-
-            // 20 sec baad parda wapas taki agli click par phir earning ho
-            setTimeout(function(){
-                p.style.display = "block";
-            }, 20000);
+            window.open(adLinks[currentAd], "_blank");
+            currentAd = (currentAd + 1) % adLinks.length;
         }
+
+        // Overlay hatane ke liye function (taaki video chale)
+        document.getElementById('overlay').onclick = function() {
+            this.style.display = "none";
+        };
+
+        // Unmute button par click logic (TBD if needed, Pop-under takes care of it)
     </script>
 
 </body>
