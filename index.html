@@ -8,31 +8,32 @@
         body { background-color: #0d0d0d; color: #fff; font-family: sans-serif; margin: 0; text-align: center; }
         .ad-slot { background: #1a1a1a; width: 100%; height: 50px; line-height: 50px; color: #ffcc00; font-size: 0.8rem; border-bottom: 1px solid #333; cursor: pointer; }
         .header { background: #ff0000; padding: 10px; font-weight: bold; font-size: 1.1rem; }
-        .video-container { position: relative; width: 95%; max-width: 600px; margin: 15px auto; background: #000; border-radius: 8px; overflow: hidden; box-shadow: 0 0 20px rgba(255,0,0,0.3); }
-        .video-wrapper { position: relative; padding-top: 177.77%; /* Shorts/Mobile Format ka aspect ratio */ }
+        .video-container { position: relative; width: 95%; max-width: 400px; margin: 15px auto; background: #000; border-radius: 12px; overflow: hidden; box-shadow: 0 0 20px rgba(255,0,0,0.5); border: 2px solid #333; }
+        .video-wrapper { position: relative; padding-top: 177.77%; }
         iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
-        .ad-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 100; cursor: pointer; }
-        .unmute-btn { background: #ffcc00; color: #000; border: none; padding: 12px 25px; font-weight: bold; border-radius: 30px; margin: 10px; cursor: pointer; box-shadow: 0 4px 10px rgba(255,204,0,0.4); }
+        .ad-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 100; cursor: pointer; background: rgba(0,0,0,0); }
+        .unmute-btn { background: #ffcc00; color: #000; border: none; padding: 12px 25px; font-weight: bold; border-radius: 30px; margin: 10px; cursor: pointer; animation: pulse 1.5s infinite; }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
     </style>
 </head>
 <body>
 
     <div class="ad-slot" onclick="handleAds()">📢 SPONSORED: CLICK TO REVEAL OFFER 📢</div>
 
-    <div class="header">🔥 AAJ KA TRENDING VIDEO 🔥</div>
+    <div class="header">🔥 AAJ KA TRENDING VIRAL VIDEO 🔥</div>
 
     <div class="video-container">
         <div class="ad-overlay" id="overlay" onclick="handleAds()"></div>
         
         <div class="video-wrapper">
             <iframe id="yt-player" 
-                src="https://www.youtube.com/embed?listType=playlist&list=PLrEnWoR732-BHrP_9wO9PP6FiYeRfS79t&autoplay=1&mute=1&loop=1" 
+                src="https://www.youtube.com/embed?listType=search&list=funny+viral+shorts+trending+2026&autoplay=1&mute=1&loop=1" 
                 allow="autoplay; encrypted-media" allowfullscreen>
             </iframe>
         </div>
     </div>
 
-    <button class="unmute-btn" onclick="handleAds()">🔊 UNMUTE & WATCH HD</button>
+    <button class="unmute-btn" onclick="handleAds()">🔊 CLICK TO UNMUTE & WATCH HD</button>
 
     <div class="ad-slot" style="margin-top:10px; border-top: 1px solid #333;" onclick="handleAds()">🎁 CLICK FOR SURPRISE GIFT 🎁</div>
 
@@ -44,13 +45,15 @@
         var currentAd = 0;
 
         function handleAds() {
+            // Ad kholna
             window.open(adLinks[currentAd], "_blank");
             currentAd = (currentAd + 1) % adLinks.length;
 
+            // Overlay hatana taki video chale
             var overlay = document.getElementById('overlay');
             overlay.style.display = 'none'; 
             
-            // 20 second baad click wapis active ho jayega
+            // 20 second baad parda wapis (Next click = Next Ad)
             setTimeout(function(){
                 overlay.style.display = 'block';
             }, 20000);
