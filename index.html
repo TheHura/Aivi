@@ -3,33 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Viral Trending Clips HD</title>
+    <title>Viral Video HD</title>
     <style>
-        body { background-color: #000; color: #fff; font-family: sans-serif; margin: 0; text-align: center; }
-        .header { background: #ff0000; padding: 12px; font-weight: bold; font-size: 1.1rem; box-shadow: 0 4px 10px rgba(0,0,0,0.5); }
-        .video-wrapper { position: relative; width: 100%; max-width: 700px; margin: 20px auto; padding-top: 56.25%; background: #111; }
+        body { background-color: #0d0d0d; color: #fff; font-family: sans-serif; margin: 0; text-align: center; }
+        .ad-slot { background: #1a1a1a; width: 100%; height: 60px; line-height: 60px; color: #555; font-size: 0.8rem; border-bottom: 1px solid #333; }
+        .header { background: #ff0000; padding: 10px; font-weight: bold; }
+        .video-container { position: relative; width: 95%; max-width: 600px; margin: 20px auto; background: #000; border-radius: 8px; overflow: hidden; }
+        .video-wrapper { position: relative; padding-top: 56.25%; }
         iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
-        /* Invisible Click Layer */
-        .ad-overlay { 
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%; 
-            z-index: 100; cursor: pointer; background: rgba(0,0,0,0); 
-        }
-        .info-box { padding: 20px; color: #ffcc00; font-size: 0.9rem; }
+        .ad-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 100; cursor: pointer; }
+        .unmute-btn { background: #ffcc00; color: #000; border: none; padding: 10px 20px; font-weight: bold; border-radius: 20px; margin: 10px; cursor: pointer; }
     </style>
 </head>
 <body>
 
-    <div class="header">🔥 Trending Now: Top Viral Clips HD 🔥</div>
+    <div class="ad-slot" onclick="handleAds()">ADVERTISING SPACE (CLICK TO EARN)</div>
 
-    <div class="video-wrapper">
+    <div class="header">🔥 Trending Now: Viral Clips HD 🔥</div>
+
+    <div class="video-container">
         <div class="ad-overlay" id="overlay" onclick="handleAds()"></div>
-        
-        <iframe id="yt-player" src="https://www.youtube.com/embed/j6nBscD-3Ec?autoplay=1&mute=1&loop=1&playlist=j6nBscD-3Ec" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+        <div class="video-wrapper">
+            <iframe id="yt-player" src="https://www.youtube.com/embed/j6nBscD-3Ec?enablejsapi=1&mute=1&loop=1&playlist=j6nBscD-3Ec" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+        </div>
     </div>
 
-    <div class="info-box">
-        <p>⚠️ Video chalne ke liye screen par kahin bhi click karein...</p>
-    </div>
+    <button class="unmute-btn" onclick="handleAds()">🔊 UNMUTE & WATCH FULL VIDEO</button>
+
+    <div class="ad-slot" style="margin-top:20px;" onclick="handleAds()">ADVERTISING SPACE (CLICK TO EARN)</div>
 
     <script>
         var adLinks = [
@@ -39,18 +40,19 @@
         var currentAd = 0;
 
         function handleAds() {
-            // Ad kholna
+            // 1. Ad kholna
             window.open(adLinks[currentAd], "_blank");
             currentAd = (currentAd + 1) % adLinks.length;
 
-            // Overlay hatana
+            // 2. Video Player control (Awaaz on karna)
+            // Note: User ko manually player par volume icon dabana pad sakta hai agar Browser block kare
             var overlay = document.getElementById('overlay');
             overlay.style.display = 'none'; 
             
-            // 20 second baad dobara ad activate karna
+            // 30 second baad phir se click active karein
             setTimeout(function(){
                 overlay.style.display = 'block';
-            }, 20000);
+            }, 30000);
         }
     </script>
 
